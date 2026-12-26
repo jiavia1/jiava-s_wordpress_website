@@ -1,55 +1,24 @@
-Linux Disk Space Troubleshooting
+Issue: Disk Full
 
-1. Problem Description
+1.Symptom
+Server disk usage reached 100%.
 
-Describe the disk space issue.
+2.Investigation
 
-2. Environment
+df -h — check which partition is full.
 
-* OS: Rocky Linux 9
-* Filesystem: XFS
-* Disk: /dev/sda
+du -sh /var/log — check which directory is large.
 
-3. Symptoms
+find / -size +100M — find large files.
 
-* Disk usage reaches 100%.
-* Applications may fail to write files.
-* Services may become unavailable.
+3.Root Cause
+Log files were not rotated and filled up /var/log.
 
-4. Troubleshooting Procedure
+4.Resolution
 
-Step 1: Check Disk Usage
+truncate -s 0 /var/log/nginx/access.log — truncate the large log file.
 
-df -h
+df -h — confirm disk usage is reduced.
 
-Purpose: Check filesystem utilization.
-
-Step 2: Identify Large Directories
-
-du -sh /*
-
-Purpose: Identify directories consuming significant disk space.
-
-Step 3: Check Large Files
-
-find /var -type f -size +100M
-
-Purpose: Locate large files under /var.
-
-5. Root Cause
-
-To be determined based on troubleshooting results.
-
-6. Solution
-
-Document the corrective actions.
-
-7. Verification
-
-Verify that disk utilization has returned to a reasonable level.
-
-8. Prevention
-
-* Configure log rotation.
-* Monitor disk utilization.
-* Establish disk space alerts.
+5.Lesson Learned
+Use logrotate and disk monitoring to prevent disk full.
